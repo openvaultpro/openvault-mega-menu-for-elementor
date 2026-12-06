@@ -1,0 +1,141 @@
+/* OpenVault Mega Menu — critical CSS (inlined in <head>).
+   Keep tiny: just the bar layout + at-rest hidden state + keyframes,
+   so the server-rendered panels never flash before the full CSS loads. */
+
+@property --omm-i {
+	syntax: "<integer>";
+	inherits: false;
+	initial-value: 0;
+}
+
+.omm {
+	--omm-sidebar-w: 260px;
+	--omm-content-w: 1200px;
+	--omm-step: 40ms;
+	--omm-dur: 300ms;
+	--omm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--omm-cap: 8;
+	position: relative;
+	font: inherit;
+}
+
+.omm *,
+.omm *::before,
+.omm *::after {
+	box-sizing: border-box;
+}
+
+/* Level 1 bar. Desktop gap is horizontal; the mobile drawer overrides it with a
+   separate vertical gap var (see megamenu.css @media). */
+.omm-l1 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--omm-l1-gap, 24px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.omm-l1-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.omm-toggle {
+	margin: 0;
+	padding: 4px;
+	border: 0;
+	background: none;
+	color: inherit;
+	line-height: 0;
+	cursor: pointer;
+}
+
+/* Panel: present in the DOM, hidden at rest. Absolutely positioned so it
+   never causes layout shift; collapsed for assistive tech until opened. */
+.omm-panel {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	z-index: 60;
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(4px);
+	transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+/* Only the active L3 grid is shown; the rest stay in the DOM (crawlable). */
+.omm-grid {
+	display: none;
+}
+
+.omm-grid.is-active {
+	display: block;
+}
+
+/* Closed mobile drawer: the off-canvas grids still have a box, so the browser
+   would download the first grid's native-lazy images on every page view. No box
+   until the drawer opens. (The attribute raises specificity above drilldown's
+   display:contents in megamenu.css.) */
+@media (max-width: 1024px) {
+	.omm[data-omm][data-mobile]:not(.is-open) .omm-grids {
+		display: none;
+	}
+}
+
+/* Mobile-only control hidden on desktop */
+.omm-burger {
+	display: none;
+}
+
+/* Skip link (visible on focus) */
+.omm-skip {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+}
+
+.omm-skip:focus {
+	left: 8px;
+	z-index: 100;
+	padding: 8px 12px;
+	background: #fff;
+	color: #111;
+}
+
+.omm-end {
+	display: block;
+	width: 0;
+	height: 0;
+}
+
+@keyframes omm-slide {
+	from {
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes omm-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
