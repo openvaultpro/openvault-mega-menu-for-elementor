@@ -6,7 +6,7 @@
 
 A fast, SEO-first mega menu for Elementor: a bar, a sidebar of second-level links and image grids built from your own Elementor templates.
 
-**[Install from wordpress.org](https://wordpress.org/plugins/openvault-mega-menu-for-elementor/)** · [Plugin page and docs](https://openvault.pro/plugins/openvault-mega-menu?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor) · [All OpenVault plugins](https://openvault.pro/plugins?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor)
+**[Install from wordpress.org](https://wordpress.org/plugins/openvault-mega-menu-for-elementor/)** · [Plugin page and docs](https://openvault.pro/plugins/openvault-mega-menu?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor) · [All OpenVault plugins](https://openvault.pro/plugins?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor) · [Reviews](https://wordpress.org/support/plugin/openvault-mega-menu-for-elementor/reviews/) · [Support forum](https://wordpress.org/support/plugin/openvault-mega-menu-for-elementor/)
 
 ## Description
 
@@ -105,6 +105,8 @@ Pro adds WooCommerce category grids, grids loaded on demand, deferred images, dr
 - **[OpenVault Pro](https://openvault.pro/pricing?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor)**: every plugin in the catalogue, updated from your WordPress dashboard.
 - **[AI Alt Text & Image Renamer](https://openvault.pro/plugins/openvault-ai-image-renamer?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor)**: alt text and SEO filenames for your media library, written by a vision model (OpenAI, Anthropic or Gemini). Free + Pro.
 - **[AI Translator for WPML](https://openvault.pro/plugins/openvault-ai-translator-for-wpml?utm_source=github&utm_medium=readme&utm_campaign=openvault-mega-menu-for-elementor)**: translate your WordPress site with AI through WPML, with translation memory and cost per language.
+
+Also on wordpress.org: [Cloudflare Turnstile for Elementor Forms](https://wordpress.org/plugins/openvault-human-check-for-elementor-forms/), [reCAPTCHA for Elementor Forms](https://wordpress.org/plugins/openvault-spam-shield-with-recaptcha-for-elementor/).
 
 The changelog is in [readme.txt](readme.txt). Issues and pull requests are welcome.
 
